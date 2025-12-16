@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>edit</th>
+            <th>delete</th>
+        </tr>
+        <% data.forEach(function(abc){%>
+            <tr>
+                <td><%=abc.Name%></td>
+                <td><%=abc.Age%></td>
+                <td><a href="/edit/<%=abc.id%>">edit</a></td>
+                <td><button onclick="deleteHandler('<%=abc.id%>')">delete</button></td>
+
+            </tr>
+
+        <%})%>
+    </table>
+    <script>
+        function deleteHandler(id){
+            if(confirm('Are you sure')){
+                location.href='/delete/'+id;
+            }
+        }
+    </script>
+</body>
+</html>
